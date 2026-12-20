@@ -1,0 +1,7 @@
+{
+  "_comment": "Pinned Ed25519 public key used to verify signed NightBeam Deserted Islands manifests. Private signing keys are stored strictly offline and never distributed.",
+  "keys": {
+    "nb-di2-ed25519-5898f8de95ee4bb9": "St7TeAtv-i8yMooyIa-31bE4cmwGdQxeLQcActzKFxw"
+  },
+  "revoked": []
+}

@@ -1,0 +1,60 @@
+appId: dev.nightbeam.deserted-islands.launcher
+productName: NightBeam Deserted Islands
+copyright: Copyright (c) 2026 NightBeam. Portions Copyright (c) 2023 ci010 (X Minecraft Launcher, MIT).
+asar: true
+compression: maximum
+electronLanguages: [en-US]
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**
+  - package.json
+  - "!**/*.map"
+extraResources:
+  - from: licenses
+    to: licenses
+  - from: THIRD_PARTY_LICENSES.md
+    to: THIRD_PARTY_LICENSES.md
+  - from: LICENSE
+    to: LICENSE
+afterPack: scripts/after-pack.cjs
+# No protocol registration on purpose (no nightbeam:// scheme; OAuth uses the loopback only).
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icon.ico
+  artifactName: NightBeam-DI2-Launcher-Setup-${version}.${ext}
+  signAndEditExecutable: false
+nsis:
+  oneClick: true
+  perMachine: false
+  allowElevation: false
+  runAfterFinish: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  deleteAppDataOnUninstall: false
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+  artifactName: NightBeam-DI2-Launcher-Setup-${version}.${ext}
+linux:
+  target:
+    - target: AppImage
+      arch: [x64]
+  category: Game
+  icon: build/icon.png
+  artifactName: NightBeam-DI2-Launcher-${version}.${ext}
+mac:
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+  category: public.app-category.games
+  icon: build/icon.png
+  artifactName: NightBeam-DI2-Launcher-${version}-${arch}.${ext}
+dmg:
+  title: NightBeam DI2 ${version}
+publish:
+  provider: generic
+  url: https://nightbeam.dev/di2-releases/launcher/stable
